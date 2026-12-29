@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo site</title>
+</head>
+<style> body{
+    background-color: black;
+   display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+.btn{
+    background-color: rgb(134, 52, 134);
+    color: black;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 10px;
+
+}
+.res{
+    color: rgb(253, 160, 0);
+    font-size: 30px;
+    margin-top: 20px;
+}
+#canvas{
+ width: 300px;
+    padding: 30px;
+    border-radius: 16px;
+    color: white;
+    font-family: sans-serif;
+  
+}
+
+</style>
+<body>
+    <div id="canvas">
+  <h1>Reaction Time</h1>
+  <input id="search">🔍
+  <button class="btn" id="startButton">Start</button>
+  <button class="btn" id="stopButton">Stop</button>
+  <div class="res"> </div>
+</div>
+<script>
+    let time;
+    let t;
+    let result;
+    
+    const startButton = document.getElementById('startButton');
+    const stopButton = document.getElementById('stopButton');
+    startButton.onclick = function(){
+        time= document.getElementById('search').value;
+    time=time*1000;
+        console.log("start");
+        t=setTimeout(function(){
+            console.log("You Lose!");
+            result=document.querySelector('.res');
+            result.innerHTML="You Lose!";
+        }, time);
+        console.log("2");
+    }
+    stopButton.onclick=function(){
+        console.log("You won!");
+        clearTimeout(t);
+        result=document .querySelector('.res');
+        result.innerHTML="You Won!";
+    }
+
+  
+</script>
+    
+</body>
+</html>
